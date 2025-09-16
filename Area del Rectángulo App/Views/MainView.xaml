@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Area_del_Rectángulo_App.Views.MainView"
+             xmlns:viewModels="clr-namespace:Area_del_Rectángulo_App.ViewModel"
+             Title="MainView">
+
+    <ContentPage.BindingContext>
+        <viewModels:MainViewModel/>
+    </ContentPage.BindingContext>
+
+        <VerticalStackLayout Padding="20" Spacing="5">
+        <Label Text="Ingrese la base del rectangulo en metros: " />
+        <Entry Text="{Binding BaseRectangulo}" Keyboard="Numeric"/>
+
+        <Label Text="Ingrese la altura del rectangulo en metros: " />
+        <Entry Text="{Binding Altura}" Keyboard="Numeric"/>
+
+        <Label Text="El area del rectangulo es (m^2): " />
+        <Entry Text="{Binding Area}" IsReadOnly ="True"/>
+
+        <Button Text="Calcular Area" Command="{Binding CalcularAreaCommand}" />
+        <Button Text="Limpiar Area" Background="HotPink" Command="{Binding CleanCommand}"/>
+
+
+    </VerticalStackLayout>
+</ContentPage>

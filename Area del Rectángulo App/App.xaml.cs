@@ -1,4 +1,6 @@
-﻿namespace Area_del_Rectángulo_App
+﻿using Area_del_Rectángulo_App.Views;
+
+namespace Area_del_Rectángulo_App
 {
     public partial class App : Application
     {
@@ -6,7 +8,7 @@
         {
             InitializeComponent();
 
-            MainPage = new AppShell();
+            MainPage = new MainView();
         }
     }
 }
