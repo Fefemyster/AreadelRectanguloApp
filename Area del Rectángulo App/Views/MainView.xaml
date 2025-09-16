@@ -11,16 +11,18 @@
 
         <VerticalStackLayout Padding="20" Spacing="5">
         <Label Text="Ingrese la base del rectangulo en metros: " />
-        <Entry Text="{Binding BaseRectangulo}" Keyboard="Numeric"/>
+        <Entry Text="{Binding BaseRectangulo}" Keyboard="Numeric" TextChanged="OnNumberOnly"/>
 
         <Label Text="Ingrese la altura del rectangulo en metros: " />
-        <Entry Text="{Binding Altura}" Keyboard="Numeric"/>
+        <Entry Text="{Binding Altura}" Keyboard="Numeric" TextChanged="OnNumberOnly"/>
 
         <Label Text="El area del rectangulo es (m^2): " />
         <Entry Text="{Binding Area}" IsReadOnly ="True"/>
 
         <Button Text="Calcular Area" Command="{Binding CalcularAreaCommand}" />
         <Button Text="Limpiar Area" Background="HotPink" Command="{Binding CleanCommand}"/>
+
+     
 
 
     </VerticalStackLayout>

@@ -10,4 +10,17 @@ public partial class MainView : ContentPage
 		viewModel = new MainViewModel();
 		BindingContext = viewModel;
     }
+    private void OnNumberOnly(object sender, TextChangedEventArgs e)
+    {
+        var entry = sender as Entry;
+
+        if (!string.IsNullOrEmpty(e.NewTextValue) &&
+            !double.TryParse(e.NewTextValue, out _))
+        {
+        
+            entry.Text = e.OldTextValue;
+        }
+    }
+
+
 }

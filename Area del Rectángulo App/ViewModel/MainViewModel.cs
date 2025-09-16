@@ -22,8 +22,16 @@ namespace Area_del_Rectángulo_App.ViewModel
 
             AreaRectanguloApp areaRectangulo = new AreaRectanguloApp(BaseRectangulo, Altura);
 
-            Area = baseRectangulo * altura;
-            await Application.Current!.MainPage!.DisplayAlert("Resultado", $"El área del rectángulo es: {Area}", "OK");
+            if(BaseRectangulo <= 0 || Altura <=0) {                 
+                await Application.Current!.MainPage!.DisplayAlert("Error", "La base del rectángulo o el area debe ser mayor que cero.", "OK");
+                return;
+            }
+            else
+            {
+                Area = baseRectangulo * altura;
+                await Application.Current!.MainPage!.DisplayAlert("Resultado", $"El área del rectángulo es: {Area}", "OK");
+            }
+               
         }
 
         [RelayCommand]
